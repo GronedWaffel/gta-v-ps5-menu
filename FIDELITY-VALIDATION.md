@@ -39,3 +39,25 @@ fingerprints remain in place.
 Research consulted illusionyy/PS-Game-Patch's GrandTheftAutoV-Orbis.xml (illusion
 and Jao). Those are PS4 patches and were not applied to this PS5 executable. The
 PS5 interval was identified from the user's own executable and tested at runtime.
+
+## PPSA04264 01.011.001
+
+The standalone command supports this native PS5 build on firmware 13.60 in offline Story Mode. It checks the executable fingerprint and graphics mode before writing to the renderer’s requested flip interval.
+
+| Phase | Requested and applied interval | Measured frame counter |
+| --- | --- | --- |
+| Stock Fidelity | 2 | 29.9 FPS |
+| Fidelity 60 target | 1 | 54.6 FPS |
+| Stock restored | 2 | 30.0 FPS |
+
+Each sample ran for about six seconds in one Story Mode scene on a PS5 Slim. Fidelity remained selected throughout.
+
+With PS5Debug-NG 1.3.2 running and Fidelity selected, run the following from the repository root.
+
+```text
+node scripts/fidelity-60.mjs status PS5_IP
+node scripts/fidelity-60.mjs test PS5_IP
+node scripts/fidelity-60.mjs enable PS5_IP
+```
+
+Replace `PS5_IP` with the address of your PS5. Keep the `enable` command running and press Ctrl+C to restore stock behavior. The desktop and in-game menus continue to use their existing executable profiles.
